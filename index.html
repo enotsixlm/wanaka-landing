@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wanaka — Make High-Quality Games Without the Grind</title>
 <meta name="description" content="Wanaka turns your ideas into real, playable games. Describe what you want, iterate in real time, and ship to the web in minutes.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-17H9QRZPMJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-17H9QRZPMJ');
+</script>
 <style>
   :root {
     --bg: #0b0e14;
@@ -564,5 +572,17 @@
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.btn-discord, a[href*="discord.gg"]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'get_invite_click', {
+          method: 'discord',
+          link_url: el.href
+        });
+      }
+    });
+  });
+</script>
 </body>
 </html>
